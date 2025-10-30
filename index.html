@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İslam Medeniyetinde Bilim - Sınav Çalışma Platformu</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Theme Variables */
+        :root {
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #374151;
+            --text-tertiary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #e2e8f0;
+            --text-tertiary: #94a3b8;
+            --border-color: #475569;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Base Theme Styles */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bg-white {
+            background-color: var(--bg-secondary) !important;
+        }
+
+        .bg-gray-50 {
+            background-color: var(--bg-primary) !important;
+        }
+
+        .text-gray-800 {
+            color: var(--text-primary) !important;
+        }
+
+        .text-gray-700 {
+            color: var(--text-secondary) !important;
+        }
+
+        .text-gray-600 {
+            color: var(--text-tertiary) !important;
+        }
+
+        .border-gray-100 {
+            border-color: var(--border-color) !important;
+        }
+
+        .border-gray-200 {
+            border-color: var(--border-color) !important;
+        }
+
+        .shadow-md {
+            box-shadow: var(--shadow) !important;
+        }
+
+        .shadow-xl {
+            box-shadow: var(--shadow-lg) !important;
+        }
+
+        /* Header text should always be white */
+        header h1,
+        header p,
+        header span,
+        header button {
+            color: white !important;
+        }
+
+        /* Theme toggle button text should follow theme */
+        #themeToggle #themeText {
+            color: var(--text-primary) !important;
+        }
+
+        /* Footer text should always be white */
+        footer p,
+        footer span {
+            color: white !important;
+        }
+
+        /* Icons and text in colored backgrounds should stay white */
+        .bg-purple-600,
+        .bg-indigo-600,
+        .bg-green-600,
+        .bg-blue-600,
+        .bg-yellow-600,
+        .bg-orange-600,
+        .bg-red-600,
+        .bg-gradient-to-r,
+        .bg-red-500 {
+            color: white !important;
+        }
+
+        /* Component Theme Styles */
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 50%, #dc2626 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        [data-theme="dark"] .gradient-bg {
+            background: linear-gradient(135deg, #1e1b4b 0%, #581c87 50%, #7f1d1d 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .topic-card {
+            background: linear-gradient(135deg, #1e40af 0%, #6d28d9 100%);
+        }
+
+        .topic-card h3,
+        .topic-card p {
+            color: white !important;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .topic-card:hover::before {
+            animation: shimmer 0.6s ease-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Study Content - All text should follow theme */
+        #studyContent h2,
+        #studyContent h3,
+        #studyContent h4,
+        #studyContent p,
+        #studyContent li,
+        #studyContent span,
+        #studyContent div {
+            color: var(--text-primary) !important;
+        }
+
+        /* Practice Content - All text should follow theme */
+        #practiceContent h2,
+        #practiceContent h3,
+        #practiceContent h4,
+        #practiceContent p,
+        #practiceContent li,
+        #practiceContent span,
+        #practiceContent div:not(.question-card):not(.study-mode):not(.exam-mode) {
+            color: var(--text-primary) !important;
+        }
+
+        /* Section headers should follow theme */
+        section h2,
+        section h3,
+        section h4,
+        section p,
+        section li,
+        section span,
+        section div:not(.topic-card):not(.question-card):not(.study-mode):not(.exam-mode) {
+            color: var(--text-primary) !important;
+        }
+
+        /* Icons in colored backgrounds should stay white */
+        .bg-purple-600,
+        .bg-indigo-600,
+        .bg-green-600,
+        .bg-blue-600,
+        .bg-yellow-600,
+        .bg-orange-600,
+        .bg-red-600,
+        .bg-gradient-to-r {
+            color: white !important;
+        }
+
+        /* Question Card Theme Fixes */
+        .question-card {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            position: relative;
+        }
+
+        [data-theme="dark"] .question-card {
+            background: linear-gradient(135deg, #0c4a6e 0%, #4338ca 100%);
+        }
+
+        .question-card h3,
+        .question-card p,
+        .question-card span:not(.fa-check-circle):not(.fa-times-circle) {
+            color: white !important;
+        }
+
+        /* Option buttons in question cards */
+        .question-card .option-btn {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+
+        .question-card .option-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        /* Explanation text */
+        .question-card .explanation-text {
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.2) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        /* Completion message should have white text */
+        .bg-gradient-to-r {
+            color: white !important;
+        }
+
+        /* Timer and score display should follow theme */
+        #scoreDisplay,
+        #timerDisplay {
+            color: var(--text-primary) !important;
+        }
+
+        /* Study and Exam Mode Buttons */
+        .study-mode {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            color: white !important;
+        }
+
+        [data-theme="dark"] .study-mode {
+            background: linear-gradient(135deg, #047857 0%, #0891b2 100%);
+            box-shadow: 0 10px 25px rgba(4, 120, 87, 0.3);
+            color: white !important;
+        }
+
+        .exam-mode {
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3);
+            color: white !important;
+        }
+
+        [data-theme="dark"] .exam-mode {
+            background: linear-gradient(135deg, #d97706 0%, #dc2626 100%);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.3);
+            color: white !important;
+        }
+
+        /* Topic Cards */
+        .topic-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .topic-card {
+            background: linear-gradient(135deg, #1e40af 0%, #6d28d9 100%);
+        }
+
+        .topic-card h3,
+        .topic-card p {
+            color: white !important;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .topic-card:hover::before {
+            animation: shimmer 0.6s ease-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Theme Transition - Faster and smoother */
+        * {
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+        }
+
+        /* NUCLEAR SOLUTION: ALL backgrounds in dark theme */
+        [data-theme="dark"] * {
+            background-color: transparent !important;
+            background: transparent !important;
+        }
+
+        /* ONLY allow these specific backgrounds */
+        [data-theme="dark"] .topic-card,
+        [data-theme="dark"] .question-card,
+        [data-theme="dark"] .study-mode,
+        [data-theme="dark"] .exam-mode,
+        [data-theme="dark"] .gradient-bg,
+        [data-theme="dark"] header,
+        [data-theme="dark"] footer,
+        [data-theme="dark"] .bg-purple-600,
+        [data-theme="dark"] .bg-blue-600,
+        [data-theme="dark"] .bg-green-600,
+        [data-theme="dark"] .bg-red-600,
+        [data-theme="dark"] .bg-yellow-600,
+        [data-theme="dark"] .bg-orange-600,
+        [data-theme="dark"] .bg-indigo-600,
+        [data-theme="dark"] .bg-gradient-to-r,
+        [data-theme="dark"] .bg-red-500 {
+            background-color: inherit !important;
+            background: inherit !important;
+        }
+
+        /* Force body and main backgrounds */
+        [data-theme="dark"] body,
+        [data-theme="dark"] main {
+            background-color: var(--bg-primary) !important;
+            background: var(--bg-primary) !important;
+        }
+
+        /* Dark theme specific overrides - AGGRESSIVE WHITE BACKGROUND REMOVAL */
+        [data-theme="dark"] .bg-white {
+            background-color: var(--bg-secondary) !important;
+        }
+
+        [data-theme="dark"] div[class*="bg-white"],
+        [data-theme="dark"] section[class*="bg-white"],
+        [data-theme="dark"] .rounded-lg[class*="bg-white"],
+        [data-theme="dark"] .rounded-xl[class*="bg-white"],
+        [data-theme="dark"] .shadow-md[class*="bg-white"],
+        [data-theme="dark"] .shadow-xl[class*="bg-white"] {
+            background-color: var(--bg-secondary) !important;
+        }
+
+        /* AGGRESSIVE: Force ALL divs and sections in dark theme */
+        [data-theme="dark"] div,
+        [data-theme="dark"] section {
+            background-color: transparent !important;
+        }
+
+        /* Only allow specific dark backgrounds */
+        [data-theme="dark"] .topic-card,
+        [data-theme="dark"] .question-card,
+        [data-theme="dark"] .study-mode,
+        [data-theme="dark"] .exam-mode,
+        [data-theme="dark"] .gradient-bg,
+        [data-theme="dark"] .bg-purple-600,
+        [data-theme="dark"] .bg-blue-600,
+        [data-theme="dark"] .bg-green-600,
+        [data-theme="dark"] .bg-red-600,
+        [data-theme="dark"] .bg-yellow-600,
+        [data-theme="dark"] .bg-orange-600,
+        [data-theme="dark"] .bg-indigo-600,
+        [data-theme="dark"] .bg-gradient-to-r,
+        [data-theme="dark"] .bg-red-500 {
+            background-color: inherit !important;
+        }
+
+        [data-theme="dark"] .bg-purple-50,
+        [data-theme="dark"] .bg-blue-50,
+        [data-theme="dark"] .bg-green-50,
+        [data-theme="dark"] .bg-red-50,
+        [data-theme="dark"] .bg-yellow-50,
+        [data-theme="dark"] .bg-orange-50,
+        [data-theme="dark"] .bg-indigo-50,
+        [data-theme="dark"] .bg-pink-50,
+        [data-theme="dark"] .bg-emerald-50,
+        [data-theme="dark"] .bg-cyan-50,
+        [data-theme="dark"] .bg-amber-50,
+        [data-theme="dark"] .bg-gray-50,
+        [data-theme="dark"] .bg-slate-50 {
+            background-color: var(--bg-tertiary) !important;
+        }
+
+        [data-theme="dark"] .text-purple-800,
+        [data-theme="dark"] .text-blue-800,
+        [data-theme="dark"] .text-green-800,
+        [data-theme="dark"] .text-red-800,
+        [data-theme="dark"] .text-yellow-800,
+        [data-theme="dark"] .text-orange-800,
+        [data-theme="dark"] .text-indigo-800 {
+            color: var(--text-primary) !important;
+        }
+
+        [data-theme="dark"] .text-purple-700,
+        [data-theme="dark"] .text-blue-700,
+        [data-theme="dark"] .text-green-700,
+        [data-theme="dark"] .text-red-700,
+        [data-theme="dark"] .text-yellow-700,
+        [data-theme="dark"] .text-orange-700 {
+            color: var(--text-secondary) !important;
+        }
+
+        [data-theme="dark"] .text-purple-600,
+        [data-theme="dark"] .text-blue-600,
+        [data-theme="dark"] .text-green-600,
+        [data-theme="dark"] .text-red-600,
+        [data-theme="dark"] .text-yellow-600,
+        [data-theme="dark"] .text-orange-600 {
+            color: var(--text-tertiary) !important;
+        }
+
+        [data-theme="dark"] .border-purple-100,
+        [data-theme="dark"] .border-blue-100,
+        [data-theme="dark"] .border-green-100,
+        [data-theme="dark"] .border-red-100,
+        [data-theme="dark"] .border-yellow-100,
+        [data-theme="dark"] .border-orange-100,
+        [data-theme="dark"] .border-indigo-100,
+        [data-theme="dark"] .border-purple-200,
+        [data-theme="dark"] .border-blue-200,
+        [data-theme="dark"] .border-green-200,
+        [data-theme="dark"] .border-red-200,
+        [data-theme="dark"] .border-yellow-200,
+        [data-theme="dark"] .border-orange-200 {
+            border-color: var(--border-color) !important;
+        }
+
+        /* Dark theme hover states */
+        [data-theme="dark"] .bg-white:hover {
+            background-color: var(--bg-tertiary) !important;
+        }
+
+        /* Scrollbar theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-tertiary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Print styles */
+        @media print {
+            [data-theme="dark"] {
+                --bg-primary: #ffffff !important;
+                --bg-secondary: #ffffff !important;
+                --bg-tertiary: #f3f4f6 !important;
+                --text-primary: #000000 !important;
+                --text-secondary: #374151 !important;
+                --text-tertiary: #6b7280 !important;
+                --border-color: #e5e7eb !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="gradient-bg py-4 px-6 shadow-2xl sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-1 flex items-center">
+                        <i class="fas fa-book-open mr-3 text-yellow-300"></i>
+                        İslam Medeniyetinde Bilim
+                    </h1>
+                    <p class="text-lg opacity-90">Kapsamlı Sınav Çalışma Platformu</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Theme Toggle Button -->
+                    <button id="themeToggle" onclick="toggleTheme()" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-4 py-2 rounded-lg transition-all duration-300 flex items-center space-x-2 backdrop-blur-sm border border-white border-opacity-20">
+                        <i id="themeIcon" class="fas fa-moon text-yellow-300"></i>
+                        <span id="themeText" class="font-semibold">Koyu Tema</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-4">
+        <!-- Mode Selection -->
+        <div class="mb-4">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">Çalışma Modu Seçin</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="setStudyMode('study')" id="studyBtn" class="study-mode py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-graduation-cap mr-2"></i>Çalışma Modu
+                    </button>
+                    <button onclick="setStudyMode('exam')" id="examBtn" class="bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-clipboard-check mr-2"></i>Sınav Modu
+                    </button>
+                    <button onclick="setStudyMode('realistic')" id="realisticBtn" class="bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition">
+                        <i class="fas fa-brain mr-2"></i>Gerçekçi Sınav Modu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topics Overview -->
+        <div class="mb-4">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">Sınav Konuları</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="topic-card rounded-lg p-6 card-hover cursor-pointer" onclick="scrollToTopic('din-bilim')">
+                    <div class="text-center">
+                        <i class="fas fa-balance-scale text-4xl mb-3"></i>
+                        <h3 class="font-bold text-lg">Din-Bilim İlişkisi</h3>
+                        <p class="text-sm mt-2">1 Soru</p>
+                    </div>
+                </div>
+                <div class="topic-card rounded-lg p-6 card-hover cursor-pointer" onclick="scrollToTopic('gelisim-sureci')">
+                    <div class="text-center">
+                        <i class="fas fa-history text-4xl mb-3"></i>
+                        <h3 class="font-bold text-lg">Gelişim Süreci</h3>
+                        <p class="text-sm mt-2">1 Soru</p>
+                    </div>
+                </div>
+                <div class="topic-card rounded-lg p-6 card-hover cursor-pointer" onclick="scrollToTopic('egitim-kurumlari')">
+                    <div class="text-center">
+                        <i class="fas fa-university text-4xl mb-3"></i>
+                        <h3 class="font-bold text-lg">Eğitim Kurumları</h3>
+                        <p class="text-sm mt-2">6 Soru</p>
+                    </div>
+                </div>
+                <div class="topic-card rounded-lg p-6 card-hover cursor-pointer" onclick="scrollToTopic('ozgun-calismalar')">
+                    <div class="text-center">
+                        <i class="fas fa-microscope text-4xl mb-3"></i>
+                        <h3 class="font-bold text-lg">Özgün Çalışmalar</h3>
+                        <p class="text-sm mt-2">6 Soru</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Content -->
+        <div id="studyContent">
+            <!-- Din-Bilim İlişkisi -->
+            <section id="din-bilim" class="mb-12">
+                <div class="bg-white rounded-xl shadow-xl p-8 border border-gray-100">
+                    <div class="flex items-center mb-8">
+                        <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-4 rounded-xl mr-4">
+                            <i class="fas fa-balance-scale text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Din-Bilim İlişkisi</h2>
+                            <p class="text-gray-600 mt-1">İslam'da Vahiy ve Akıl Uyumu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl border border-purple-100">
+                                <h3 class="text-xl font-bold mb-4 text-purple-800 flex items-center">
+                                    <i class="fas fa-lightbulb mr-3 text-purple-600"></i>Temel İlkeler
+                                </h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                                            <i class="fas fa-check text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Vahiy-Akil Bütünlüğü</h4>
+                                            <p class="text-gray-600 mt-1">Kur'an ve Sünnet ile akıl (bilim) arasında temel çelişki yoktur. İkisi de hakikate ulaşma yollarıdır.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                                            <i class="fas fa-check text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Kainat Kitabı</h4>
+                                            <p class="text-gray-600 mt-1">Kainat, Allah'ın sanatını gösteren açık bir kitaptır. Bilim, bu kitabı okuma sanatıdır.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                                            <i class="fas fa-check text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">İlmi Farz-ı Kifaye</h4>
+                                            <p class="text-gray-600 mt-1">Bilim öğrenmek, toplum için kolektif bir sorumluluktur (farz-ı kifaye).</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="bg-purple-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                                            <i class="fas fa-check text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">Hikmet Arayışı</h4>
+                                            <p class="text-gray-600 mt-1">"Müminin hikmeti nerede bulunursa onu alması" esası bilimi teşvik eder.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl border border-blue-100">
+                                <h3 class="text-xl font-bold mb-4 text-blue-800 flex items-center">
+                                    <i class="fas fa-book-open mr-3 text-blue-600"></i>Kur'an'daki Bilimsel Referanslar
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                        <h4 class="font-semibold text-blue-700 mb-2">"İkra" - Oku Emri</h4>
+                                        <p class="text-gray-600 text-sm">"Yaratan Rabbinin adıyla oku! O, insanı bir kan pıhtısından yarattı. Oku! Senin Rabbin en keremlidir." (Alak 1-3)</p>
+                                        <p class="text-gray-500 text-xs mt-2">İlk vahiy bilim ve öğrenimi teşvik eder.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                        <h4 class="font-semibold text-blue-700 mb-2">Yaratılış Mucizeleri</h4>
+                                        <p class="text-gray-600 text-sm">Embriyoloji, astronomi, deniz bilimi, meteoroloji gibi alanlarda Kur'an'ın tespitleri.</p>
+                                        <p class="text-gray-500 text-xs mt-2">Modern bilimle uyumlu bilimsel gerçekler.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                        <h4 class="font-semibold text-blue-700 mb-2">Düşünmeye Çağrı</h4>
+                                        <p class="text-gray-600 text-sm">"Aklınızı kullanın", "Düşünmez misiniz?", "Gözlerinizle görmez misiniz?" gibi ifadeler.</p>
+                                        <p class="text-gray-500 text-xs mt-2">Akıl yürütme ve gözleme vurgu.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                                <h3 class="text-xl font-bold mb-4 text-green-800 flex items-center">
+                                    <i class="fas fa-quote-left mr-3 text-green-600"></i>Hz. Peygamber'in Bilim Anlayışı
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                        <p class="text-gray-700 italic">"İlim Çin'de de olsa gidin alın."</p>
+                                        <p class="text-gray-500 text-sm mt-2">Bilim için mesafe engeli tanımayan anlayış.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                        <p class="text-gray-700 italic">"Kim bir ilim tahsil ederse, Allah ona rızkı kolaylaştırır."</p>
+                                        <p class="text-gray-500 text-sm mt-2">İlimle rızık arasında bağ kuran anlayış.</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                        <p class="text-gray-700 italic">"Dünya ölümüne kadar ilim talep etmeyen kimse bizden değildir."</p>
+                                        <p class="text-gray-500 text-sm mt-2">Sürekli öğrenme ilkesi.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-xl border border-orange-100">
+                                <h3 class="text-xl font-bold mb-4 text-orange-800 flex items-center">
+                                    <i class="fas fa-university mr-3 text-orange-600"></i>İslam alimlerinin Görüşleri
+                                </h3>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h4 class="font-semibold text-orange-700">İbn Sina (Avicenna)</h4>
+                                        <p class="text-gray-600 text-sm">"Felsefe ve din aynı hakikate farklı yollardan ulaşır."</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h4 class="font-semibold text-orange-700">El-Gazzali</h4>
+                                        <p class="text-gray-600 text-sm">"Bilim, dinin ışığında daha aydınlık bir hale gelir."</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h4 class="font-semibold text-orange-700">İbn Rüşd (Averroes)</h4>
+                                        <p class="text-gray-600 text-sm">"Akıl ve vahiy çatışamaz, çünkü her ikisi de kaynağını Allah'tan alır."</p>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h4 class="font-semibold text-orange-700">El-Biruni</h4>
+                                        <p class="text-gray-600 text-sm">"Bilimsel araştırma, Yaratan'ın sanatını takdir etmenin bir yoludur."</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-100">
+                                <h3 class="text-xl font-bold mb-4 text-indigo-800 flex items-center">
+                                    <i class="fas fa-atom mr-3 text-indigo-600"></i>Modern Perspektif
+                                </h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chevron-right text-indigo-500 mt-1 mr-2"></i>
+                                        <span>İslam medeniyeti bilimsel yöntemin gelişmesine katkı sağlamıştır</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chevron-right text-indigo-500 mt-1 mr-2"></i>
+                                        <span>Modern bilimin temelinde İslam alimlerinin çalışmaları yatar</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chevron-right text-indigo-500 mt-1 mr-2"></i>
+                                        <span>Günümüz Müslüman bilim insanları bu geleneği sürdürmektedir</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gelişim Süreci -->
+            <section id="gelisim-sureci" class="mb-12">
+                <div class="bg-white rounded-xl shadow-xl p-8 border border-gray-100">
+                    <div class="flex items-center mb-8">
+                        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-4 rounded-xl mr-4">
+                            <i class="fas fa-history text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Bilim ve Düşüncenin Gelişim Süreci</h2>
+                            <p class="text-gray-600 mt-1">İslam Medeniyetinde Bilimsel Düşüncenin Evrimi</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="relative">
+                        <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-indigo-500 to-purple-500"></div>
+                        
+                        <div class="space-y-8">
+                            <!-- Hz. Peygamber Dönemi -->
+                            <div class="relative flex items-start">
+                                <div class="absolute left-6 w-5 h-5 bg-indigo-600 rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="ml-16 bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-100 flex-1">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-xl font-bold text-indigo-800">Hz. Peygamber Dönemi (610-632)</h3>
+                                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-semibold">23 Yıl</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-indigo-700 mb-2">🏛️ Temel Atılımlar</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• "İkra" ile ilk vahiy ve bilim çağrısı</li>
+                                                <li>• Medine'de vahiy merkezli eğitim</li>
+                                                <li>• Sahabe eğitimi ve yazı kültürü</li>
+                                                <li>• Araştırma ve sorgulama ruhu</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-indigo-700 mb-2">📚 Bilimsel Gelişmeler</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Hadis rivayeti metodolojisi</li>
+                                                <li>• Kuran'ı anlama ve tefsir</li>
+                                                <li>• İslam hukukunun temelleri</li>
+                                                <li>• Eğitim ve öğretim anlayışı</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dört Halife Dönemi -->
+                            <div class="relative flex items-start">
+                                <div class="absolute left-6 w-5 h-5 bg-purple-600 rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="ml-16 bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl border border-purple-100 flex-1">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-xl font-bold text-purple-800">Dört Halife Dönemi (632-661)</h3>
+                                        <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold">30 Yıl</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-purple-700 mb-2">🏛️ Devlet Teşkilatlanması</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Devlet arşivlerinin kurulması</li>
+                                                <li>• Yazışmaların kayıt altına alınması</li>
+                                                <li>• Diwan sistemi (idari sistem)</li>
+                                                <li>• Para ve ekonomi düzenlemeleri</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-purple-700 mb-2">📚 Kültürel Gelişmeler</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Kuran'ı çoğaltılması</li>
+                                                <li>• Eğitim merkezlerinin yaygınlaşması</li>
+                                                <li>• Bilginin teşviki</li>
+                                                <li>• İlim adamlarının desteklenmesi</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Emeviler Dönemi -->
+                            <div class="relative flex items-start">
+                                <div class="absolute left-6 w-5 h-5 bg-green-600 rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="ml-16 bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100 flex-1">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-xl font-bold text-green-800">Emeviler Dönemi (661-750)</h3>
+                                        <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">90 Yıl</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-green-700 mb-2">🏛️ İdari Gelişmeler</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Arapçanın resmi dil olması</li>
+                                                <li>• Şam'ın bilim merkezi haline gelmesi</li>
+                                                <li>• Posta sistemi (berid) kurulması</li>
+                                                <li>• Mimari ve şehircilik gelişimi</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-green-700 mb-2">📚 Bilimsel Gelişmeler</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Tercüme hareketlerinin başlangıcı</li>
+                                                <li>• Yunan ve Pers eserlerinin çevirisi</li>
+                                                <li>• Tıp ve astronomi çalışmalarına başlanması</li>
+                                                <li>• Eczacılık ve kimya gelişmeleri</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Abbasiler Dönemi -->
+                            <div class="relative flex items-start">
+                                <div class="absolute left-6 w-5 h-5 bg-orange-600 rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="ml-16 bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-xl border border-orange-100 flex-1">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-xl font-bold text-orange-800">Abbâsiler Dönemi (750-1258) - Altın Çağ</h3>
+                                        <span class="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-semibold">508 Yıl</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-orange-700 mb-2">🏛️ Büyük Kurumlar</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Beytü'l-Hikme (Bağdat, 832)</li>
+                                                <li>• Darül-Hikme kütüphaneleri</li>
+                                                <li>• Rasathaneler (Bağdat, Semerkand)</li>
+                                                <li>• Darüşşifalar (hastaneler)</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-orange-700 mb-2">📚 Bilimsel Zirve</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Tercüme hareketlerinin zirvesi</li>
+                                                <li>• Özgün eserlerin yazılması</li>
+                                                <li>• Bilimsel metodun gelişimi</li>
+                                                <li>• Uluslararası ilim merkezi</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sonrası -->
+                            <div class="relative flex items-start">
+                                <div class="absolute left-6 w-5 h-5 bg-red-600 rounded-full border-4 border-white shadow-lg"></div>
+                                <div class="ml-16 bg-gradient-to-r from-red-50 to-pink-50 p-6 rounded-xl border border-red-100 flex-1">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h3 class="text-xl font-bold text-red-800">Moğol İstilası Sonrası (1258+)</h3>
+                                        <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">Yeni Dönem</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <h4 class="font-semibold text-red-700 mb-2">🏛️ Yeni Merkezler</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Kahire (Memlükler)</li>
+                                                <li>• Semerkand (Timurlular)</li>
+                                                <li>• İstanbul (Osmanlılar)</li>
+                                                <li>• Endülüs (İspanya)</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-red-700 mb-2">📚 Bilimsel Miras</h4>
+                                            <ul class="space-y-1 text-gray-700 text-sm">
+                                                <li>• Avrupa'ya bilim aktarımı</li>
+                                                <li>• Rönesans'a katkı</li>
+                                                <li>• Modern bilimin temelleri</li>
+                                                <li>• Kültürel köprü görevi</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Önemli Gelişmeler -->
+                    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-100">
+                            <h3 class="text-lg font-bold text-blue-800 mb-4 flex items-center">
+                                <i class="fas fa-language mr-2 text-blue-600"></i>Tercüme Hareketi
+                            </h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li>• Yunanca (Aristoteles, Platon)</li>
+                                <li>• Farsça (Zerdüşt, Hint)</li>
+                                <li>• Süryanice (tıp, felsefe)</li>
+                                <li>• Sanskritçe (matematik, astronomi)</li>
+                                <li>• Latince (batı kaynakları)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                            <h3 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+                                <i class="fas fa-microscope mr-2 text-green-600"></i>Özgün Çalışmalar
+                            </h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li>• Cebir (El-Harizmi)</li>
+                                <li>• Optik (İbnü'l-Heysem)</li>
+                                <li>• Tıp (İbn Sina)</li>
+                                <li>• Kimya (El-Cezeri)</li>
+                                <li>• Astronomi (El-Biruni)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl border border-purple-100">
+                            <h3 class="text-lg font-bold text-purple-800 mb-4 flex items-center">
+                                <i class="fas fa-globe mr-2 text-purple-600"></i>Küresel Etki
+                            </h3>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li>• Avrupa'ya bilim transferi</li>
+                                <li>• Endülüs medeniyeti</li>
+                                <li>• Sicilya ve güney İtalya</li>
+                                <li>• Haçlı seferleri etkileşimi</li>
+                                <li>• Ticaret yolları ile yayılım</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eğitim ve Bilim Kurumları -->
+            <section id="egitim-kurumlari" class="mb-12">
+                <div class="bg-white rounded-xl shadow-xl p-8 border border-gray-100">
+                    <div class="flex items-center mb-8">
+                        <div class="bg-gradient-to-r from-yellow-600 to-orange-600 p-4 rounded-xl mr-4">
+                            <i class="fas fa-university text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Eğitim ve Bilim Kurumları</h2>
+                            <p class="text-gray-600 mt-1">İslam Medeniyetinin Bilim Merkezleri</p>
+                        </div>
+                    </div>
+
+                    <!-- Kurum Türleri -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="space-y-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Kurum Türleri ve İşlevleri</h3>
+                            
+                            <!-- Mescitler ve Camiler -->
+                            <div class="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl border border-yellow-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-yellow-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-mosque text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-yellow-800">Mescitler ve Camiler</h4>
+                                        <p class="text-sm text-yellow-600">İlk Eğitim Yerleri</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-yellow-200">
+                                        <h5 class="font-semibold text-yellow-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• İbadet ve ilim eğitimi bir arada</li>
+                                            <li>• Halk eğitimi ve sohbetler</li>
+                                            <li>• Kuran kursları ve hafızlık</li>
+                                            <li>• Toplum merkezi görevi</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-yellow-200">
+                                        <h5 class="font-semibold text-yellow-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Mescid-i Nebevi (Medine)</li>
+                                            <li>• Emeviye Camii (Şam)</li>
+                                            <li>• Ulu Cami (Bağdat)</li>
+                                            <li>• Selimiye Camii (Edirne)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kütüphaneler -->
+                            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-book-reader text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-blue-800">Kütüphaneler</h4>
+                                        <p class="text-sm text-blue-600">Bilgi Depoları</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                        <h5 class="font-semibold text-blue-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Kitap koleksiyonu ve koruma</li>
+                                            <li>• Tercüme merkezi</li>
+                                            <li>• Araştırma ve çalışma alanı</li>
+                                            <li>• Bilim insanı buluşma yeri</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-blue-200">
+                                        <h5 class="font-semibold text-blue-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Beytü'l-Hikme Kütüphanesi</li>
+                                            <li>• Karaunîs Kütüphanesi (1.5M kitap)</li>
+                                            <li>• El-Ezher Kütüphanesi</li>
+                                            <li>• Süleymaniye Kütüphanesi</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medreseler -->
+                            <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-green-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-school text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-green-800">Medreseler</h4>
+                                        <p class="text-sm text-green-600">Sistemli Eğitim</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-green-200">
+                                        <h5 class="font-semibold text-green-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Düzenli eğitim programı</li>
+                                            <li>• Sertifika ve icazet sistemi</li>
+                                            <li>• Yatılı öğrenci barınma</li>
+                                            <li>• Burslu öğrenci desteği</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-green-200">
+                                        <h5 class="font-semibold text-green-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Nizamiye Medreseleri (11. yy)</li>
+                                            <li>• El-Ezher (970, Kahire)</li>
+                                            <li>• Sahn-ı Seman Medresesi</li>
+                                            <li>• Fatih Medreseleri</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Darüşşifalar -->
+                            <div class="bg-gradient-to-r from-red-50 to-pink-50 p-6 rounded-xl border border-red-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-red-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-hospital text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-red-800">Darüşşifalar</h4>
+                                        <p class="text-sm text-red-600">Hastaneler ve Tıp Merkezleri</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-red-200">
+                                        <h5 class="font-semibold text-red-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Hasta tedavisi ve bakımı</li>
+                                            <li>• Tıp eğitimi ve staj</li>
+                                            <li>• Eczacılık ve ilaç üretimi</li>
+                                            <li>• Cerrahi müdahaleler</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-red-200">
+                                        <h5 class="font-semibold text-red-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Nureddin Darüşşifası (Şam)</li>
+                                            <li>• Mansuri Darüşşifası (Kahire)</li>
+                                            <li>• Amasra Darüşşifası</li>
+                                            <li>• Süleymaniye Darüşşifası</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rasathaneler -->
+                            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-xl border border-purple-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-purple-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-star text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-purple-800">Rasathaneler</h4>
+                                        <p class="text-sm text-purple-600">Astronomi Gözlem Merkezleri</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-purple-200">
+                                        <h5 class="font-semibold text-purple-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Astronomi gözlemleri</li>
+                                            <li>• Takvim ve saat hesaplamaları</li>
+                                            <li>• Yıldız katalogları</li>
+                                            <li>• Coğrafi ölçümler</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-purple-200">
+                                        <h5 class="font-semibold text-purple-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Bağdat Rasathanesi</li>
+                                            <li>• Semerkand Rasathanesi</li>
+                                            <li>• Marakeş Rasathanesi</li>
+                                            <li>• İstanbul Rasathanesi</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tekneler -->
+                            <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-6 rounded-xl border border-orange-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-orange-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-pen text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-orange-800">Tekneler</h4>
+                                        <p class="text-sm text-orange-600">Kitap Kopyalama Merkezleri</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h5 class="font-semibold text-orange-700 mb-2">🏛️ İşlevleri</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Kitap kopyalama ve çoğaltma</li>
+                                            <li>• Hat sanatı ve tezhip</li>
+                                            <li>• Cilt ve kağıt işçiliği</li>
+                                            <li>• Matbaa öncesi yayıncılık</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-lg border border-orange-200">
+                                        <h5 class="font-semibold text-orange-700 mb-2">📍 Önemli Örnekler</h5>
+                                        <ul class="space-y-1 text-gray-700 text-sm">
+                                            <li>• Bağdat Tekneleri</li>
+                                            <li>• Kahire Tekneleri</li>
+                                            <li>• Herat Tekneleri</li>
+                                            <li>• İstanbul Tekneleri</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarih Önemli Kurumlar -->
+                    <div class="bg-gradient-to-r from-gray-50 to-slate-50 p-8 rounded-xl border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Tarihe Geçen Önemli Kurumlar</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-landmark text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Beytü'l-Hikme</h4>
+                                        <p class="text-sm text-gray-600">Bağdat, 832</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">Halife Memun tarafından kuruldu. Dünyanın en büyük ilim merkezi, kütüphanesi ve çeviri merkezi.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-graduation-cap text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Nizamiye Medreseleri</h4>
+                                        <p class="text-sm text-gray-600">11. Yüzyıl</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">Nizamülmülk tarafından kuruldu. Bağdat, Nişabur, Rey, İsfahan, Basra, Musul, Belh'de açıldı.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-university text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">El-Ezher Üniversitesi</h4>
+                                        <p class="text-sm text-gray-600">Kahire, 970</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">Fatımiler döneminde kuruldu. Hala faaliyet gösteren dünyanın en eski üniversitesi.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-red-600 to-orange-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-user-md text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Nureddin Darüşşifası</h4>
+                                        <p class="text-sm text-gray-600">Şam, 12. Yüzyıl</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">Nureddin Zengi tarafından kuruldu. Tıp eğitimi ve tedavi merkezi, modern hastanelerin öncüsü.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-yellow-600 to-amber-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-star text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Semerkand Rasathanesi</h4>
+                                        <p class="text-sm text-gray-600">15. Yüzyıl</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">Ulug Bey tarafından kuruldu. Astronomi merkezi, yıldız katalogları ve gözlem aletleri.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-3 rounded-lg mr-3">
+                                        <i class="fas fa-book text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Karaunîs Kütüphanesi</h4>
+                                        <p class="text-sm text-gray-600">Bağdat, 13. Yüzyıl</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-sm">1.5 milyon kitaplık koleksiyonuyla dönemin en büyük kütüphanesi, Moğol istilasında yandı.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Özgün Bilimsel Çalışmalar -->
+            <section id="ozgun-calismalar" class="mb-12">
+                <div class="bg-white rounded-xl shadow-xl p-8 border border-gray-100">
+                    <div class="flex items-center mb-8">
+                        <div class="bg-gradient-to-r from-red-600 to-pink-600 p-4 rounded-xl mr-4">
+                            <i class="fas fa-microscope text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800">Özgün Bilimsel Çalışmalar</h2>
+                            <p class="text-gray-600 mt-1">Müslüman Alimlerin Bilimsel Katkıları</p>
+                        </div>
+                    </div>
+
+                    <!-- Bilim Dalları -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <!-- Matematik -->
+                        <div class="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl border border-red-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-red-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-calculator text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-red-800">Matematik</h3>
+                                    <p class="text-sm text-red-600">Sayılar ve Hesap</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-semibold text-red-700 mb-1">🌟 El-Harizmi (780-850)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Cebr ve'l-Mukabele</strong> - Cebirin kurucusu</p>
+                                    <p class="text-gray-600 text-xs">"Algoritma" ve "cebir" terimleri ondan gelir</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-semibold text-red-700 mb-1">🌟 Omar Hayyam (1048-1131)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Risale fi'l-Cebr</strong> - Kübik denklemler</p>
+                                    <p class="text-gray-600 text-xs">Binom teoremi ve Pascal üçgeni</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-semibold text-red-700 mb-1">El-Battani (858-929)</h4>
+                                    <p class="text-gray-700 text-sm">Trigonometri fonksiyonları</p>
+                                    <p class="text-gray-600 text-xs">Sinüs ve kosinüs tabloları</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-red-200">
+                                    <h4 class="font-semibold text-red-700 mb-1">Sabit ibn Kurra (836-901)</h4>
+                                    <p class="text-gray-700 text-sm">Sayılar teorisi ve geometri</p>
+                                    <p class="text-gray-600 text-xs">Otomatik makineler ve mekanik</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tıp -->
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-green-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-user-md text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-green-800">Tıp</h3>
+                                    <p class="text-sm text-green-600">Sağlık ve Tedavi</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-green-200">
+                                    <h4 class="font-semibold text-green-700 mb-1">🌟 İbn Sina (980-1037)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Kanun fi't-Tıb</strong> - Tıp Kanunu</p>
+                                    <p class="text-gray-600 text-xs">500 yıl Avrupa'da ders kitabı</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-green-200">
+                                    <h4 class="font-semibold text-green-700 mb-1">🌟 Er-Razi (854-925)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Havi</strong> - Çiçek hastalığı</p>
+                                    <p class="text-gray-600 text-xs">Alkolü keşfetmesi ve klinikler</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-green-200">
+                                    <h4 class="font-semibold text-green-700 mb-1">🌟 İbn Nefis (1213-1288)</h4>
+                                    <p class="text-gray-700 text-sm">Kan dolaşımını ilk tanımlayan</p>
+                                    <p class="text-gray-600 text-xs">Harvey'den 400 yıl önce</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-green-200">
+                                    <h4 class="font-semibold text-green-700 mb-1">El-Zehravi (936-1013)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Et-Tasrif</strong> - Cerrahi</p>
+                                    <p class="text-gray-600 text-xs">200 cerrahi alet tasarımı</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Astronomi -->
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl border border-purple-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-purple-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-star text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-purple-800">Astronomi</h3>
+                                    <p class="text-sm text-purple-600">Gök Cisimleri</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                    <h4 class="font-semibold text-purple-700 mb-1">🌟 El-Biruni (973-1048)</h4>
+                                    <p class="text-gray-700 text-sm">Dünyanın çevresini ölçen</p>
+                                    <p class="text-gray-600 text-xs">Modern değere %1 yakın sonuç</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                    <h4 class="font-semibold text-purple-700 mb-1">🌟 Ulug Bey (1394-1449)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Zic-i Ulug Bey</strong> - Yıldız katalogu</p>
+                                    <p class="text-gray-600 text-xs">1014 yıldızın koordinatları</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                    <h4 class="font-semibold text-purple-700 mb-1">El-Battani (858-929)</h4>
+                                    <p class="text-gray-700 text-sm">Güneş yılını hesaplayan</p>
+                                    <p class="text-gray-600 text-xs">Ay tutulması ve gök mekaniği</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                    <h4 class="font-semibold text-purple-700 mb-1">El-Sufi (903-986)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Süverü'l-Kevâkib</strong></p>
+                                    <p class="text-gray-600 text-xs">Galaksi ve bulutsu gözlemleri</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fizik ve Kimya -->
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl border border-blue-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-atom text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-blue-800">Fizik ve Kimya</h3>
+                                    <p class="text-sm text-blue-600">Madde ve Enerji</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-semibold text-blue-700 mb-1">🌟 İbnü'l-Heysem (965-1040)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Kitabü'l-Menazır</strong> - Optik</p>
+                                    <p class="text-gray-600 text-xs">Modern optik bilimin kurucusu</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-semibold text-blue-700 mb-1">🌟 El-Cezeri (1136-1206)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Cami' Beynü'l-İlm</strong></p>
+                                    <p class="text-gray-600 text-xs">Otomatik makineler ve robotik</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-semibold text-blue-700 mb-1">Abbas ibn Firnas (810-887)</h4>
+                                    <p class="text-gray-700 text-sm">Uçma denemeleri yapan</p>
+                                    <p class="text-gray-600 text-xs">Planör ve paraşüt tasarımı</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-blue-200">
+                                    <h4 class="font-semibold text-blue-700 mb-1">El-Kindi (801-873)</h4>
+                                    <p class="text-gray-700 text-sm">Kimya ve fizik çalışmaları</p>
+                                    <p class="text-gray-600 text-xs">Optik ve müzik teorisi</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coğrafya -->
+                        <div class="bg-gradient-to-br from-yellow-50 to-amber-50 p-6 rounded-xl border border-yellow-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-yellow-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-globe text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-yellow-800">Coğrafya</h3>
+                                    <p class="text-sm text-yellow-600">Yeryüzü Araştırmaları</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-semibold text-yellow-700 mb-1">🌟 İdrisi (1100-1165)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Kitab-ı Ceziretü'l-Ahbar</strong></p>
+                                    <p class="text-gray-600 text-xs">Dünya haritası ve coğrafya</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-semibold text-yellow-700 mb-1">🌟 Yakut el-Hamavi (1179-1229)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Mu'cemü'l-Büldan</strong></p>
+                                    <p class="text-gray-600 text-xs">Coğrafya sözlüğü</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-semibold text-yellow-700 mb-1">🌟 İbn Battuta (1304-1369)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Rihle</strong> - Seyahatname</p>
+                                    <p class="text-gray-600 text-xs">30 yıl 120.000 km seyahat</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-yellow-200">
+                                    <h4 class="font-semibold text-yellow-700 mb-1">El-Makdisi (945-1000)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Ahsenü't-Takasim</strong></p>
+                                    <p class="text-gray-600 text-xs">20. yüzyıl coğrafyası</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Felsefe ve Mantık -->
+                        <div class="bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl border border-orange-100">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-orange-600 text-white p-3 rounded-lg mr-3">
+                                    <i class="fas fa-brain text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-orange-800">Felsefe ve Mantık</h3>
+                                    <p class="text-sm text-orange-600">Düşünce ve Akıl Yürütme</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-orange-200">
+                                    <h4 class="font-semibold text-orange-700 mb-1">🌟 El-Kindi (801-873)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Risale fi'l-Felsefe</strong></p>
+                                    <p class="text-gray-600 text-xs">Arap felsefesinin kurucusu</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-orange-200">
+                                    <h4 class="font-semibold text-orange-700 mb-1">🌟 El-Farabi (872-950)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Medinetü'l-Fadile</strong></p>
+                                    <p class="text-gray-600 text-xs">İkinci Öğretmen (Aristo'dan sonra)</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-orange-200">
+                                    <h4 class="font-semibold text-orange-700 mb-1">🌟 İbn Sina (980-1037)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>El-Şifa</strong> - Metafizik</p>
+                                    <p class="text-gray-600 text-xs">Doğu felsefesinin zirvesi</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-orange-200">
+                                    <h4 class="font-semibold text-orange-700 mb-1">🌟 İbn Rüşd (1126-1198)</h4>
+                                    <p class="text-gray-700 text-sm"><strong>Tehafütü't-Tehafüt</strong></p>
+                                    <p class="text-gray-600 text-xs">Aristoteles yorumcusu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Önemli Eserler -->
+                    <div class="bg-gradient-to-r from-gray-50 to-slate-50 p-8 rounded-xl border border-gray-200">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Tarihe Geçen Önemli Eserler</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-book text-red-600 text-xl mr-3"></i>
+                                    <h4 class="font-bold text-gray-800">El-Kanun fi't-Tıb</h4>
+                                </div>
+                                <p class="text-gray-700 text-sm mb-2"><strong>Yazar:</strong> İbn Sina</p>
+                                <p class="text-gray-600 text-sm">Tıp tarihinin en eseri, 500 yıl Avrupa'da temel ders kitabı.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-book text-blue-600 text-xl mr-3"></i>
+                                    <h4 class="font-bold text-gray-800">Kitabü'l-Menazır</h4>
+                                </div>
+                                <p class="text-gray-700 text-sm mb-2"><strong>Yazar:</strong> İbnü'l-Heysem</p>
+                                <p class="text-gray-600 text-sm">Modern optik biliminin kurucusu, ışık teorisi ve görme fizyolojisi.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-book text-green-600 text-xl mr-3"></i>
+                                    <h4 class="font-bold text-gray-800">El-Cebr ve'l-Mukabele</h4>
+                                </div>
+                                <p class="text-gray-700 text-sm mb-2"><strong>Yazar:</strong> El-Harizmi</p>
+                                <p class="text-gray-600 text-sm">Cebir biliminin temelini atan eser, matematik tarihinin dönüm noktası.</p>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div class="flex items-center mb-3">
+                                    <i class="fas fa-book text-purple-600 text-xl mr-3"></i>
+                                    <h4 class="font-bold text-gray-800">Zic-i Ulug Bey</h4>
+                                </div>
+                                <p class="text-gray-700 text-sm mb-2"><strong>Yazar:</strong> Ulug Bey</p>
+                                <p class="text-gray-600 text-sm">1014 yıldızın katalogu, astronomi tarihinin en önemli çalışması.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bilim Metodu -->
+                    <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 p-8 rounded-xl border border-indigo-100">
+                        <h3 class="text-2xl font-bold text-indigo-800 mb-6">İslam Bilim Metodunun Özellikleri</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-xl border border-indigo-200">
+                                <h4 class="font-bold text-indigo-700 mb-3 flex items-center">
+                                    <i class="fas fa-microscope mr-2"></i>Deneysel Yaklaşım
+                                </h4>
+                                <ul class="space-y-2 text-gray-700 text-sm">
+                                    <li>• Gözlem ve deney ön planda</li>
+                                    <li>• Teorik bilgi pratikle birleşik</li>
+                                    <li>• Ampirik kanıtlara dayalı</li>
+                                    <li>• Tekrarlanabilir sonuçlar</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-indigo-200">
+                                <h4 class="font-bold text-indigo-700 mb-3 flex items-center">
+                                    <i class="fas fa-pencil-ruler mr-2"></i>Sistematik Çalışma
+                                </h4>
+                                <ul class="space-y-2 text-gray-700 text-sm">
+                                    <li>• Adım adım metodoloji</li>
+                                    <li>• Kaynak belirleme ve atıf</li>
+                                    <li>• Sınıflandırma ve kategorizasyon</li>
+                                    <li>• Mantıksal tutarlılık</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl border border-indigo-200">
+                                <h4 class="font-bold text-indigo-700 mb-3 flex items-center">
+                                    <i class="fas fa-globe mr-2"></i>Evrensel Bakış
+                                </h4>
+                                <ul class="space-y-2 text-gray-700 text-sm">
+                                    <li>• Kültürler arası diyalog</li>
+                                    <li>• Bilginin insanlığı hizmeti</li>
+                                    <li>• Etnik ve din ayrımı gözetmeme</li>
+                                    <li>• Bilimsel etik ve sorumluluk</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Practice Questions -->
+        <div id="practiceContent" class="hidden">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Sınav Soruları</h2>
+                    <div class="flex items-center space-x-4">
+                        <span id="scoreDisplay" class="text-lg font-semibold">Puan: 0</span>
+                        <button onclick="resetExam()" class="bg-red-500 px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-redo mr-2"></i>Sıfırla
+                        </button>
+                    </div>
+                </div>
+                <div id="questionsContainer" class="space-y-6">
+                    <!-- Questions will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-bg py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">© 2025 İslam Medeniyetinde Bilim - Sınav Çalışma Platformu</p>
+            <p class="text-sm opacity-90">Din Kültürü ve Ahlak Bilgisi Sınavına Hazırlık</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
